@@ -1282,6 +1282,11 @@ static int liquidio_stop_nic_module(struct octeon_device *oct)
 	lio_vf_rep_destroy(oct);
 
 	for (i = 0; i < oct->ifcount; i++) {
+		/* If init failed at the IF_CFG handshake, ifcount can
+		 * be nonzero while these entries are still NULL.
+		 */
+		if (!oct->props[i].netdev)
+			continue;
 		lio = GET_LIO(oct->props[i].netdev);
 		for (j = 0; j < oct->num_oqs; j++)
 			octeon_unregister_droq_ops(oct,
