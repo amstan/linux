@@ -1263,13 +1263,12 @@ static int liquidio_stop_nic_module(struct octeon_device *oct)
 	struct lio *lio;
 
 	dev_dbg(&oct->pci_dev->dev, "Stopping network interfaces\n");
-	device_lock(&oct->pci_dev->dev);
+	/* ->remove already runs under dev->mutex. */
 	if (oct->devlink) {
 		devlink_unregister(oct->devlink);
 		devlink_free(oct->devlink);
 		oct->devlink = NULL;
 	}
-	device_unlock(&oct->pci_dev->dev);
 
 	if (!oct->ifcount) {
 		dev_err(&oct->pci_dev->dev, "Init for Octeon was not completed\n");
