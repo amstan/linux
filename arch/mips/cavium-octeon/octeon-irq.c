@@ -2830,6 +2830,10 @@ int octeon_ciu3_errbits_disable_intsn(int node, int intsn)
 	cvmx_read_csr(isc_w1c_addr);
 	return 0;
 }
+/* The shipped ovs-octeon3-ethernet.ko imports this; the SDK sources define it
+ * without exporting it (their only callers are built-in).  The vendor kernel
+ * image exports it -- grep of its __kstrtab section shows the name. */
+EXPORT_SYMBOL_GPL(octeon_ciu3_errbits_disable_intsn);
 
 
 static int __init octeon_irq_init_ciu3(struct device_node *ciu_node,
