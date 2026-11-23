@@ -143,6 +143,9 @@ cvmx_fpa3_reserve_aura(int node, int desired_aura_num)
 	       node, desired_aura_num, rv, __builtin_return_address(0));
 	aura = __cvmx_fpa3_gaura(node, rv);
 
+	printk(KERN_INFO "vswtr: aura raw64=%016llx\n",
+	       *(unsigned long long *)&aura);
+
 	return aura;
 }
 
@@ -198,6 +201,9 @@ cvmx_fpa3_reserve_pool(int node, int desired_pool_num)
 	printk(KERN_INFO "vswtr: reserve_pool node=%d want=%d -> %d caller=%pS\n",
 	       node, desired_pool_num, rv, __builtin_return_address(0));
 	pool = __cvmx_fpa3_pool(node, rv);
+
+	printk(KERN_INFO "vswtr: pool raw64=%016llx\n",
+	       *(unsigned long long *)&pool);
 
 	return pool;
 }

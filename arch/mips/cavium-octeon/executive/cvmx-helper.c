@@ -2563,6 +2563,18 @@ int cvmx_helper_shutdown_packet_io_local(void)
  *
  * @return Link state after configure
  */
+/* The link traces must not print unconditionally: link_poll drives them
+ * several times per second forever, flooding the console and swallowing
+ * serial input.  Boot with vswtr=1 to enable them; the cold one-shot
+ * traces in the sibling files stay on. */
+int vswtr_on __read_mostly;
+static int __init vswtr_setup(char *s)
+{
+	vswtr_on = simple_strtol(s, NULL, 0);
+	return 1;
+}
+__setup("vswtr=", vswtr_setup);
+
 cvmx_helper_link_info_t cvmx_helper_link_autoconf(int xipd_port)
 {
 	cvmx_helper_link_info_t link_info;
@@ -2571,8 +2583,9 @@ cvmx_helper_link_info_t cvmx_helper_link_autoconf(int xipd_port)
 	struct cvmx_xiface xi = cvmx_helper_xiface_to_node_interface(xiface);
 	int interface = xi.interface;
 
-	printk(KERN_INFO "vswtr: link_autoconf(port=%d) caller=%pS\n",
-	       xipd_port, __builtin_return_address(0));
+	if (vswtr_on)
+		printk(KERN_INFO "vswtr: link_autoconf(port=%d) caller=%pS\n",
+		       xipd_port, __builtin_return_address(0));
 	if (interface == -1 || index == -1 ||
 	    index >= cvmx_helper_ports_on_interface(xiface)) {
 		link_info.u64 = 0;
@@ -2674,9 +2687,10 @@ int cvmx_helper_link_set(int xipd_port, cvmx_helper_link_info_t link_info)
 	    index >= cvmx_helper_ports_on_interface(xiface))
 		return -1;
 
-	printk(KERN_INFO "vswtr: link_set(%d, 0x%016llx) caller=%pS\n",
-	       xipd_port, (unsigned long long)link_info.u64,
-	       __builtin_return_address(0));
+	if (vswtr_on)
+		printk(KERN_INFO "vswtr: link_set(%d, 0x%016llx) caller=%pS\n",
+		       xipd_port, (unsigned long long)link_info.u64,
+		       __builtin_return_address(0));
 
 	if (iface_node_ops[xi.node][xi.interface]->link_set)
 		result = iface_node_ops[xi.node][xi.interface]->link_set(xipd_port, link_info);

@@ -294,23 +294,10 @@ int __cvmx_export_app_config(void)
 				printk(KERN_INFO "vswtr: pko_tbl[%d] qbase=%d nq=%d\n",
 				       i, pq[i].ccppp_queue_base,
 				       pq[i].ccppp_num_queues);
-		for (i = 0; i < MAX_IFACE * MAX_PORT_PER_IFACE; i++) {
-			uint64_t *w = (uint64_t *)&cp[i];
-			int j, nz = 0;
-
-			for (j = 0; j < (int)(sizeof(cp[i]) / 8); j++)
-				if (w[j])
-					nz = 1;
-			if (nz) {
-				printk(KERN_INFO "vswtr: cfg_port[%d(if%hd/port%d)] %016llx %016llx %016llx %016llx\n",
-				       i, (short)(i / MAX_PORT_PER_IFACE),
-				       i % MAX_PORT_PER_IFACE,
-				       (unsigned long long)w[0],
-				       (unsigned long long)w[1],
-				       (unsigned long long)w[2],
-				       (unsigned long long)w[3]);
-			}
-		}
+		/* Per-port dump removed: every entry carries the non-zero
+		 * invalid-ccpp template word, so such a loop prints MAX_IFACE*
+		 * MAX_PORT_PER_IFACE lines and wipes the log buffer. */
+		printk(KERN_INFO "vswtr: cfg_port dump suppressed (template default)\n");
 		printk(KERN_INFO "vswtr: appcfg wqe_pool=%llu blk_sz=%llu\n",
 		       (unsigned long long)cvmx_fpa_get_wqe_pool(),
 		       (unsigned long long)cvmx_fpa_get_wqe_pool_block_size());
