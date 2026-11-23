@@ -44,6 +44,7 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
+extern int vswtr_on;
 #include <asm/octeon/cvmx.h>
 #include <asm/octeon/cvmx-pki-defs.h>
 #include <asm/octeon/cvmx-pki.h>
@@ -71,7 +72,7 @@ void cvmx_pki_enable(int node)
 	cvmx_pki_sft_rst_t sft_rst;
 	cvmx_pki_buf_ctl_t buf_ctl;
 
-	printk(KERN_INFO "vswtr: pki_enable(node=%d) caller=%pS\n",
+	if (vswtr_on) printk(KERN_INFO "vswtr: pki_enable(node=%d) caller=%pS\n",
 	       node, __builtin_return_address(0));
 
 	sft_rst.u64 = cvmx_read_csr_node(node, CVMX_PKI_SFT_RST);

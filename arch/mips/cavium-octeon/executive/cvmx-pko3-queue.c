@@ -43,6 +43,7 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
+extern int vswtr_on;
 #include <asm/octeon/cvmx.h>
 #include <asm/octeon/cvmx-pko3.h>
 #include <asm/octeon/cvmx-pko3-resources.h>
@@ -99,7 +100,7 @@ int cvmx_pko3_get_queue_base(int ipd_port)
 
 		if (vswtr_n < 16) {
 			vswtr_n++;
-			printk(KERN_INFO "vswtr: pko_get_queue_base(%d) caller=%pS\n",
+			if (vswtr_on) printk(KERN_INFO "vswtr: pko_get_queue_base(%d) caller=%pS\n",
 			       ipd_port, __builtin_return_address(0));
 		}
 	}
