@@ -503,8 +503,6 @@ void cvmx_qlm_init(void)
 		cvmx_helper_qlm_jtag_shift_zeros(qlm, qlm_jtag_length * num_lanes);
 		cvmx_helper_qlm_jtag_update(qlm);
 
-		/* Capture the reset defaults */
-		cvmx_helper_qlm_jtag_capture(qlm);
 		/* Save the reset defaults. This will shift out too much data, but
 		   the extra zeros don't hurt anything */
 		for (i = 0; i < CVMX_QLM_JTAG_UINT32; i++)
@@ -563,8 +561,9 @@ uint64_t cvmx_qlm_jtag_get(int qlm, int lane, const char *name)
 	if (!field)
 		return 0;
 
-	/* Capture the current settings */
-	cvmx_helper_qlm_jtag_capture(qlm);
+	/* Reading the chain without a capture returns garbage. */
+	WARN(1, "QLM JTAG capture missing: cvmx_qlm_jtag_get() unusable\n");
+	return 0;
 	/* Shift past lanes we don't care about. CN6XXX/7XXX shifts lane 0 first, CN3XXX/5XXX shifts lane 3 first */
 	if (OCTEON_IS_MODEL(OCTEON_CN5XXX))
 		cvmx_helper_qlm_jtag_shift_zeros(qlm, qlm_jtag_length * (lane));	/* Shift to the start of the field */
@@ -596,8 +595,12 @@ void cvmx_qlm_jtag_set(int qlm, int lane, const char *name, uint64_t value)
 	if (!field)
 		return;
 
-	/* Get the current state */
-	cvmx_helper_qlm_jtag_capture(qlm);
+	/* Shifting without a capture pushes fabricated lane settings
+	 * into the chain, and an update with invalid values can damage
+	 * the chip.
+	 */
+	WARN(1, "QLM JTAG capture missing: cvmx_qlm_jtag_set() unusable\n");
+	return;
 	for (i = 0; i < CVMX_QLM_JTAG_UINT32; i++)
 		shift_values[i] = cvmx_helper_qlm_jtag_shift(qlm, 32, 0);
 
