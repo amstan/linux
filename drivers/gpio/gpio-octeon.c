@@ -35,6 +35,15 @@ static unsigned int bit_cfg_reg38(unsigned int offset)
 		return 8 * (offset - 16) + 0x100;
 }
 
+/*
+ * Octeon III (CN73XX/CN78XX/CNF75XX) keeps one config register per line
+ * with a flat stride from 0x100 — no discontinuity.
+ */
+static unsigned int bit_cfg_reg78(unsigned int offset)
+{
+	return 8 * offset + 0x100;
+}
+
 struct octeon_gpio {
 	struct gpio_chip chip;
 	u64 register_base;
@@ -110,7 +119,12 @@ static int octeon_gpio_probe(struct platform_device *pdev)
 	chip->owner = THIS_MODULE;
 	chip->base = 0;
 	chip->can_sleep = false;
-	chip->ngpio = 20;
+	/*
+	 * 32 lines on the flat (7890-style) block: this board's device
+	 * tree uses GPIO 8 (eMMC power), 16-19 and 21-24 (SFP cages) —
+	 * the 20-line count of the 3860-era block cannot reach them.
+	 */
+	chip->ngpio = gpio->bit_cfg == bit_cfg_reg78 ? 32 : 20;
 	chip->direction_input = octeon_gpio_dir_in;
 	chip->get = octeon_gpio_get;
 	chip->direction_output = octeon_gpio_dir_out;
