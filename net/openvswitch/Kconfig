@@ -40,3 +40,13 @@ config OPENVSWITCH
 	  called openvswitch.
 
 	  If unsure, say N.
+
+config OPENVSWITCH_CVMCS
+	tristate "Octeon III FP application offload (cvmcs-vsw-sp)"
+	depends on OPENVSWITCH && CAVIUM_OCTEON_SOC
+	help
+	  Bridges the Open vSwitch datapath lifecycle (datapath, vport,
+	  flow create/destroy/flush) to the Cavium Octeon III fastpath
+	  application via the ovs-octeon3-ethernet driver RPC transport, in the
+	  vendor cvmcs-vsw-sp message grammar.  Say M on CN2360 product
+	  kernels.

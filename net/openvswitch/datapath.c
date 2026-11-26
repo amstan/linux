@@ -48,6 +48,57 @@
 #include "openvswitch_trace.h"
 #include "vport-internal_dev.h"
 #include "vport-netdev.h"
+#include "cvm_offload.h"
+
+
+/* Offload hook surface for the Octeon III FP shim - witness and contract
+ * in cvm_offload.h (vendor pattern: openvswitch.ko exported hooks written
+ * by cvmcs-vsw-sp.ko at init; RPC grammar witnessed b259 boot #137).
+ */
+cvm_ovs_dp_offload_fn cvm_ovs_dp_offload_hook;
+EXPORT_SYMBOL(cvm_ovs_dp_offload_hook);
+cvm_ovs_vport_offload_fn cvm_ovs_vport_offload_hook;
+EXPORT_SYMBOL(cvm_ovs_vport_offload_hook);
+cvm_ovs_flow_offload_fn cvm_ovs_flow_offload_hook;
+EXPORT_SYMBOL(cvm_ovs_flow_offload_hook);
+cvm_ovs_flow_flush_offload_fn cvm_ovs_flow_flush_offload_hook;
+EXPORT_SYMBOL(cvm_ovs_flow_flush_offload_hook);
+
+struct cvm_ovs_offload_counters cvm_ovs_offload_counters;
+EXPORT_SYMBOL(cvm_ovs_offload_counters);
+
+static inline void cvm_ovs_offload_dp(struct datapath *dp, const char *name,
+				      u32 dp_ifindex, bool create)
+{
+	atomic64_inc(create ? &cvm_ovs_offload_counters.dp_new
+			    : &cvm_ovs_offload_counters.dp_del);
+	if (cvm_ovs_dp_offload_hook)
+		cvm_ovs_dp_offload_hook(dp, name, dp_ifindex, create);
+}
+
+static inline void cvm_ovs_offload_vport(struct vport *vport, bool create)
+{
+	atomic64_inc(create ? &cvm_ovs_offload_counters.vport_new
+			    : &cvm_ovs_offload_counters.vport_del);
+	if (cvm_ovs_vport_offload_hook)
+		cvm_ovs_vport_offload_hook(vport, create);
+}
+
+static inline void cvm_ovs_offload_flow(struct datapath *dp,
+					struct sw_flow *flow, bool create)
+{
+	atomic64_inc(create ? &cvm_ovs_offload_counters.flow_new
+			    : &cvm_ovs_offload_counters.flow_del);
+	if (cvm_ovs_flow_offload_hook)
+		cvm_ovs_flow_offload_hook(dp, flow, create);
+}
+
+static inline void cvm_ovs_offload_flow_flush(struct datapath *dp)
+{
+	atomic64_inc(&cvm_ovs_offload_counters.flow_flush);
+	if (cvm_ovs_flow_flush_offload_hook)
+		cvm_ovs_flow_flush_offload_hook(dp);
+}
 
 unsigned int ovs_net_id __read_mostly;
 
@@ -1091,6 +1142,8 @@ static int ovs_flow_cmd_new(struct sk_buff *skb, struct genl_info *info)
 			goto err_unlock_ovs;
 		}
 
+		cvm_ovs_offload_flow(dp, new_flow, true);
+
 		if (unlikely(reply)) {
 			error = ovs_flow_cmd_fill_info(new_flow,
 						       ovs_header->dp_ifindex,
@@ -1462,6 +1515,7 @@ static int ovs_flow_cmd_del(struct sk_buff *skb, struct genl_info *info)
 	}
 
 	if (unlikely(!a[OVS_FLOW_ATTR_KEY] && !ufid_present)) {
+		cvm_ovs_offload_flow_flush(dp);
 		err = ovs_flow_tbl_flush(&dp->table);
 		goto unlock;
 	}
@@ -1497,6 +1551,7 @@ static int ovs_flow_cmd_del(struct sk_buff *skb, struct genl_info *info)
 	 * the flow->mask that can be scheduled to be freed by the
 	 * ovs_flow_tbl_remove() and we're not holding the RCU read lock.
 	 */
+	cvm_ovs_offload_flow(dp, flow, false);
 	ovs_flow_tbl_remove(&dp->table, flow);
 	ovs_unlock();
 
@@ -1927,6 +1982,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
 	ovs_net = net_generic(ovs_dp_get_net(dp), ovs_net_id);
 	list_add_tail_rcu(&dp->list_node, &ovs_net->dps);
 
+	cvm_ovs_offload_dp(dp, vport->dev->name, vport->dev->ifindex, true);
 	ovs_unlock();
 
 	/* Start periodic mask rebalancing if it wasn't already. */
@@ -2012,6 +2068,7 @@ static int ovs_dp_cmd_del(struct sk_buff *skb, struct genl_info *info)
 				   info->snd_seq, 0, OVS_DP_CMD_DEL);
 	BUG_ON(err < 0);
 
+	cvm_ovs_offload_dp(dp, NULL, 0, false);
 	__dp_destroy(dp);
 	ovs_unlock();
 
@@ -2415,6 +2472,7 @@ static int ovs_vport_cmd_new(struct sk_buff *skb, struct genl_info *info)
 		netdev_set_rx_headroom(vport->dev, dp->max_headroom);
 
 	BUG_ON(err < 0);
+	cvm_ovs_offload_vport(vport, true);
 	ovs_unlock();
 
 	ovs_notify(&dp_vport_genl_family, reply, info);
@@ -2513,6 +2571,7 @@ static int ovs_vport_cmd_del(struct sk_buff *skb, struct genl_info *info)
 	if (netdev_get_fwd_headroom(vport->dev) == dp->max_headroom)
 		update_headroom = true;
 
+	cvm_ovs_offload_vport(vport, false);
 	netdev_reset_rx_headroom(vport->dev);
 	ovs_dp_detach_port(vport);
 

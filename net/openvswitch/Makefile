@@ -4,6 +4,7 @@
 #
 
 obj-$(CONFIG_OPENVSWITCH) += openvswitch.o
+obj-$(CONFIG_OPENVSWITCH_CVMCS) += cvmcs-vsw-sp.o
 
 openvswitch-y := \
 	actions.o \
