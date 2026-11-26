@@ -48,6 +48,7 @@
  */
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
+#include <linux/string.h>
 #include <linux/export.h>
 #include "cvmx.h"
 #include "cvmx-bootmem.h"
@@ -656,7 +657,7 @@ __cvmx_bootmem_find_named_block_flags(const char *name, uint32_t flags)
 		desc.base_addr = CVMX_BOOTMEM_NAMED_GET_FIELD(named_addr,
 							      base_addr);
 		desc.size = CVMX_BOOTMEM_NAMED_GET_FIELD(named_addr, size);
-		strncpy(desc.name, name, sizeof(desc.name));
+		strscpy_pad(desc.name, name, sizeof(desc.name));
 		desc.name[sizeof(desc.name) - 1] = 0;
 		return &desc;
 	} else

@@ -39,6 +39,7 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
+#include <linux/string.h>
 #include "cvmx.h"
 #include "cvmx-bootmem.h"
 #include "cvmx-fpa.h"
@@ -303,8 +304,8 @@ int __cvmx_export_app_config_to_named_block(char * block_name)
 		bootmem_name_len = (CVMX_BOOTMEM_NAME_LEN - 1);
 
 	memset (cvmx_appcfg_transport_block_name, 0 , CVMX_BOOTMEM_NAME_LEN);
-	strncpy (cvmx_appcfg_transport_block_name, block_name,
-			bootmem_name_len);
+	strscpy (cvmx_appcfg_transport_block_name, block_name,
+			bootmem_name_len + 1);
 
 	cvmx_export_app_config = __cvmx_export_app_config;
 
@@ -457,8 +458,8 @@ int __cvmx_import_app_config_from_named_block(char * block_name)
 		bootmem_name_len = (CVMX_BOOTMEM_NAME_LEN - 1);
 
 	memset (cvmx_appcfg_transport_block_name, 0 , CVMX_BOOTMEM_NAME_LEN);
-	strncpy (cvmx_appcfg_transport_block_name, block_name,
-			bootmem_name_len);
+	strscpy (cvmx_appcfg_transport_block_name, block_name,
+			bootmem_name_len + 1);
 
 	cvmx_import_app_config = __cvmx_import_app_config;
 

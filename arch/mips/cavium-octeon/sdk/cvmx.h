@@ -54,8 +54,8 @@
 #define cvmx_local_irq_restore local_irq_restore
 
 #define cvmx_safe_printf pr_err
-#define cvmx_warn pr_warning
-#define cvmx_warn_if(p, fmt, ...) ({if (p) pr_warning(pr_fmt(fmt), ##__VA_ARGS__);})
+#define cvmx_warn pr_warn
+#define cvmx_warn_if(p, fmt, ...) ({if (p) pr_warn(pr_fmt(fmt), ##__VA_ARGS__);})
 #define cvmx_unlikely unlikely
 #define cvmx_likely likely
 
