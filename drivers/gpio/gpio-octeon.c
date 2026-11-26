@@ -142,6 +142,15 @@ static const struct of_device_id octeon_gpio_match[] = {
 		.compatible = "cavium,octeon-3860-gpio",
 		.data = (const void *)bit_cfg_reg38,
 	},
+	{
+		/* Octeon III (cn73xx here): the DTB u-boot hands us says
+		 * "cavium,octeon-7890-gpio" and the vendor 3.10 driver
+		 * carries the same pair — mainline had dropped the second
+		 * entry, which left the eMMC's power-gpios unresolvable.
+		 */
+		.compatible = "cavium,octeon-7890-gpio",
+		.data = (const void *)bit_cfg_reg78,
+	},
 	{},
 };
 MODULE_DEVICE_TABLE(of, octeon_gpio_match);
