@@ -55,7 +55,7 @@ extern "C" {
 #endif
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
+#include "cvmx.h"
 #elif defined(__U_BOOT__)
 #include <asm/arch/cvmx.h>
 #else

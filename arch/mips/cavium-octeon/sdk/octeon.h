@@ -11,8 +11,8 @@
 
 #include <linux/irqflags.h>
 #include <linux/notifier.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-fpa3.h>
+#include "cvmx.h"
+#include "cvmx-fpa3.h"
 #include <linux/irq.h>
 #include <linux/slab.h>
 

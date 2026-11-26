@@ -55,9 +55,9 @@ extern "C" {
 #endif
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-bootmem.h>
-#include <asm/octeon/cvmx-spinlock.h>
+#include "cvmx.h"
+#include "cvmx-bootmem.h"
+#include "cvmx-spinlock.h"
 #else
 #include "cvmx.h"
 #include "cvmx-coremask.h"

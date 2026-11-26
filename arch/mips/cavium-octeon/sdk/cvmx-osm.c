@@ -48,10 +48,10 @@
 #include <linux/kernel.h>
 #include <linux/types.h>
 #include <linux/string.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-spinlock.h>
-#include <asm/octeon/cvmx-osm-defs.h>
-#include <asm/octeon/cvmx-osm.h>
+#include "cvmx.h"
+#include "cvmx-spinlock.h"
+#include "cvmx-osm-defs.h"
+#include "cvmx-osm.h"
 #else
 #include <stdio.h>
 #include <string.h>

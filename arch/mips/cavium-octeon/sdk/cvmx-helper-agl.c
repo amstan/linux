@@ -45,13 +45,13 @@
  *
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-agl.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-agl-defs.h>
-#include <asm/octeon/cvmx-pko-defs.h>
+#include "octeon.h"
+#include "cvmx-clock.h"
+#include "cvmx-agl.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-agl-defs.h"
+#include "cvmx-pko-defs.h"
 #else
 #include "cvmx.h"
 #include "cvmx-agl.h"

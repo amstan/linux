@@ -37,9 +37,9 @@
  * PERFORMANCE OF THE SOFTWARE LIES WITH YOU.
  ***********************license end**************************************/
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-pow.h>
-#include <asm/octeon/cvmx-global-resources.h>
+#include "octeon.h"
+#include "cvmx-pow.h"
+#include "cvmx-global-resources.h"
 #else
 #include "cvmx.h"
 #include "cvmx-pow.h"

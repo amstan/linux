@@ -73,13 +73,13 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include "cvmx-pko-defs.h"
-#include <asm/octeon/cvmx-hwfau.h>
-#include <asm/octeon/cvmx-fpa.h>
-#include <asm/octeon/cvmx-pow.h>
-#include <asm/octeon/cvmx-cmd-queue.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-helper-pko.h>
+#include "cvmx-hwfau.h"
+#include "cvmx-fpa.h"
+#include "cvmx-pow.h"
+#include "cvmx-cmd-queue.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-helper-pko.h"
 #else
 #include "cvmx-hwfau.h"
 #include "cvmx-fpa.h"

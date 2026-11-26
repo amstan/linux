@@ -45,16 +45,16 @@
  * <hr>$Id$<hr>
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-helper-bgx.h>
-#include <asm/octeon/cvmx-helper-board.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-bgxx-defs.h>
-#include <asm/octeon/cvmx-gserx-defs.h>
-#include <asm/octeon/cvmx-xcv-defs.h>
+#include "cvmx.h"
+#include "cvmx-helper.h"
+#include "cvmx-clock.h"
+#include "cvmx-qlm.h"
+#include "cvmx-helper-bgx.h"
+#include "cvmx-helper-board.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-bgxx-defs.h"
+#include "cvmx-gserx-defs.h"
+#include "cvmx-xcv-defs.h"
 #else
 #include "cvmx.h"
 #include "cvmx-helper.h"

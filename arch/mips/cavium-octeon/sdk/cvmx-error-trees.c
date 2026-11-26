@@ -1,5 +1,5 @@
 #include <linux/module.h>
-#include <asm/octeon/octeon.h>
+#include "octeon.h"
 
 static struct cvmx_error_muxchild error_tree_cn68xxp1 =
 	{0x0000000000000000ull /* CVMX_ROOT */, 0, NULL /* cvmx_error_regbit */, (struct cvmx_error_childbit[]){

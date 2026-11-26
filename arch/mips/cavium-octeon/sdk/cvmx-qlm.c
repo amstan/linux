@@ -45,19 +45,19 @@
  * <hr>$Revision: 122709 $<hr>
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-bootmem.h>
-#include <asm/octeon/cvmx-helper-jtag.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-bgxx-defs.h>
-#include <asm/octeon/cvmx-gmxx-defs.h>
-#include <asm/octeon/cvmx-gserx-defs.h>
-#include <asm/octeon/cvmx-sriox-defs.h>
-#include <asm/octeon/cvmx-sriomaintx-defs.h>
-#include <asm/octeon/cvmx-pciercx-defs.h>
-#include <asm/octeon/cvmx-pemx-defs.h>
+#include "cvmx.h"
+#include "cvmx-bootmem.h"
+#include "cvmx-helper-jtag.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-qlm.h"
+#include "cvmx-clock.h"
+#include "cvmx-bgxx-defs.h"
+#include "cvmx-gmxx-defs.h"
+#include "cvmx-gserx-defs.h"
+#include "cvmx-sriox-defs.h"
+#include "cvmx-sriomaintx-defs.h"
+#include "cvmx-pciercx-defs.h"
+#include "cvmx-pemx-defs.h"
 #elif defined(CVMX_BUILD_FOR_UBOOT)
 #include <common.h>
 #include <asm/arch/cvmx.h>

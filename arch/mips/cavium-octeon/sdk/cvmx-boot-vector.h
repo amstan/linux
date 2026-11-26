@@ -36,7 +36,7 @@
 #define __CVMX_BOOT_VECTOR_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/octeon.h>
+#include "octeon.h"
 #else
 #include "cvmx.h"
 #endif

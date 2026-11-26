@@ -49,7 +49,7 @@
 #define __CVMX_HELPER_BGX_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-bgxx-defs.h>
+#include "cvmx-bgxx-defs.h"
 #endif
 
 #ifdef __cplusplus

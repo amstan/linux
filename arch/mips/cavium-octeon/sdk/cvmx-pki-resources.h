@@ -47,7 +47,7 @@
 #define __CVMX_PKI_RESOURCES_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
+#include "cvmx.h"
 #endif
 
 #ifdef	__cplusplus

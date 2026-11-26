@@ -95,7 +95,7 @@ static inline unsigned int cvmx_get_local_core_num(void)
 #include "cvmx-address.h"
 #include "cvmx-packet.h"
 
-#include <asm/octeon/octeon-model.h>
+#include "octeon-model.h"
 #include "cvmx-csr-enums.h"
 
 #include "cvmx-ciu-defs.h"

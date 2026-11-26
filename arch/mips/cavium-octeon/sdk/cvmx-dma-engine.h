@@ -50,8 +50,8 @@
 #define __CVMX_DMA_ENGINES_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-dpi-defs.h>
-#include <asm/octeon/cvmx-fpa.h>
+#include "cvmx-dpi-defs.h"
+#include "cvmx-fpa.h"
 #else
 #include "cvmx-dpi-defs.h"
 #include "cvmx-fpa.h"

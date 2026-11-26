@@ -48,10 +48,10 @@
 #define __CVMX_CLOCK_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-lmcx-defs.h>
-#include <asm/octeon/cvmx-fpa-defs.h>
-#include <asm/octeon/cvmx-tim-defs.h>
+#include "octeon.h"
+#include "cvmx-lmcx-defs.h"
+#include "cvmx-fpa-defs.h"
+#include "cvmx-tim-defs.h"
 #else
 #include "cvmx.h"
 #endif

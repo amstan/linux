@@ -39,8 +39,8 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-debug.h>
+#include "cvmx.h"
+#include "cvmx-debug.h"
 
 #define cvmx_interrupt_in_isr 0
 

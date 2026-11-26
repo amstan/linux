@@ -39,11 +39,11 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-debug.h>
-#include <asm/octeon/cvmx-uart.h>
-#include <asm/octeon/octeon-boot-info.h>
-#include <asm/octeon/cvmx-spinlock.h>
+#include "cvmx.h"
+#include "cvmx-debug.h"
+#include "cvmx-uart.h"
+#include "octeon-boot-info.h"
+#include "cvmx-spinlock.h"
 
 int cvmx_debug_uart = 1;
 

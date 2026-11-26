@@ -52,11 +52,11 @@
 # include <asm/octeon/cvmx-config.h>
 #include <linux/export.h>
 #include <linux/module.h>
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-nand.h>
-#include <asm/octeon/cvmx-ndf-defs.h>
-#include <asm/octeon/cvmx-bootmem.h>
+#include "octeon.h"
+#include "cvmx-clock.h"
+#include "cvmx-nand.h"
+#include "cvmx-ndf-defs.h"
+#include "cvmx-bootmem.h"
 
 #define cvmx_unlikely unlikely
 #define cvmx_likely likely

@@ -48,7 +48,7 @@
 #include <linux/init.h>
 #include <linux/export.h>
 
-#include <asm/octeon/octeon.h>
+#include "octeon.h"
 #else
 #include "cvmx.h"
 #include "cvmx-coremask.h"

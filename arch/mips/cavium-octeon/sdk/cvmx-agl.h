@@ -49,8 +49,8 @@
 #define __CVMX_AGL_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-helper.h>
+#include "cvmx.h"
+#include "cvmx-helper.h"
 #else
 #include "cvmx-helper.h"
 #endif

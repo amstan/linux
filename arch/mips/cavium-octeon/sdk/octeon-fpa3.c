@@ -10,7 +10,7 @@
 
 #include <linux/module.h>
 
-#include <asm/octeon/octeon.h>
+#include "octeon.h"
 
 static DEFINE_MUTEX(octeon_fpa3_lock);
 

@@ -45,39 +45,39 @@
  * <hr>$Revision: 127467 $<hr>
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-ciu-defs.h>
-#include <asm/octeon/cvmx-dtx-defs.h>
-#include <asm/octeon/cvmx-dpi-defs.h>
-#include <asm/octeon/cvmx-gserx-defs.h>
-#include <asm/octeon/cvmx-mio-defs.h>
-#include <asm/octeon/cvmx-npi-defs.h>
-#include <asm/octeon/cvmx-npei-defs.h>
-#include <asm/octeon/cvmx-pci-defs.h>
-#include <asm/octeon/cvmx-pcieepx-defs.h>
-#include <asm/octeon/cvmx-pciercx-defs.h>
-#include <asm/octeon/cvmx-pemx-defs.h>
-#include <asm/octeon/cvmx-pexp-defs.h>
-#include <asm/octeon/cvmx-pescx-defs.h>
-#include <asm/octeon/cvmx-rst-defs.h>
-#include <asm/octeon/cvmx-sli-defs.h>
-#include <asm/octeon/cvmx-sriox-defs.h>
-#include <asm/octeon/cvmx-helper-jtag.h>
+#include "cvmx.h"
+#include "cvmx-clock.h"
+#include "cvmx-ciu-defs.h"
+#include "cvmx-dtx-defs.h"
+#include "cvmx-dpi-defs.h"
+#include "cvmx-gserx-defs.h"
+#include "cvmx-mio-defs.h"
+#include "cvmx-npi-defs.h"
+#include "cvmx-npei-defs.h"
+#include "cvmx-pci-defs.h"
+#include "cvmx-pcieepx-defs.h"
+#include "cvmx-pciercx-defs.h"
+#include "cvmx-pemx-defs.h"
+#include "cvmx-pexp-defs.h"
+#include "cvmx-pescx-defs.h"
+#include "cvmx-rst-defs.h"
+#include "cvmx-sli-defs.h"
+#include "cvmx-sriox-defs.h"
+#include "cvmx-helper-jtag.h"
 #include <linux/of.h>
 #include <linux/moduleparam.h>
 
 #ifdef CONFIG_CAVIUM_DECODE_RSL
-#include <asm/octeon/cvmx-error.h>
+#include "cvmx-error.h"
 #endif
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-board.h>
-#include <asm/octeon/cvmx-helper-errata.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-pcie.h>
-#include <asm/octeon/cvmx-sysinfo.h>
-#include <asm/octeon/cvmx-swap.h>
-#include <asm/octeon/cvmx-wqe.h>
+#include "cvmx-helper.h"
+#include "cvmx-helper-board.h"
+#include "cvmx-helper-errata.h"
+#include "cvmx-qlm.h"
+#include "cvmx-pcie.h"
+#include "cvmx-sysinfo.h"
+#include "cvmx-swap.h"
+#include "cvmx-wqe.h"
 #else
 #include "cvmx.h"
 #include "cvmx-csr-db.h"

@@ -44,15 +44,15 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-pki-defs.h>
-#include <asm/octeon/cvmx-pki.h>
-#include <asm/octeon/cvmx-pow.h>
-#include <asm/octeon/cvmx-pki-resources.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-ipd.h>
-#include <asm/octeon/cvmx-helper-pki.h>
-#include <asm/octeon/cvmx-global-resources.h>
+#include "cvmx.h"
+#include "cvmx-pki-defs.h"
+#include "cvmx-pki.h"
+#include "cvmx-pow.h"
+#include "cvmx-pki-resources.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-ipd.h"
+#include "cvmx-helper-pki.h"
+#include "cvmx-global-resources.h"
 #else
 #include "cvmx.h"
 #include "cvmx-version.h"

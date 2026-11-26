@@ -47,12 +47,12 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-npei-defs.h>
-#include <asm/octeon/cvmx-pexp-defs.h>
-#include <asm/octeon/cvmx-dbg-defs.h>
-#include <asm/octeon/cvmx-rst-defs.h>
+#include "octeon.h"
+#include "cvmx-clock.h"
+#include "cvmx-npei-defs.h"
+#include "cvmx-pexp-defs.h"
+#include "cvmx-dbg-defs.h"
+#include "cvmx-rst-defs.h"
 #elif defined(CVMX_BUILD_FOR_UBOOT)
 #include <common.h>
 #include <asm/arch/cvmx.h>

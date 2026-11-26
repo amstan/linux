@@ -47,8 +47,8 @@
 #define __CVMX_HELPER_IPD_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-ipd.h>
+#include "cvmx.h"
+#include "cvmx-ipd.h"
 #else
 #include "cvmx-ipd.h"
 #endif

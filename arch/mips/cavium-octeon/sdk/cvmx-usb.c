@@ -50,20 +50,20 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-sysinfo.h>
-#include <asm/octeon/cvmx-usbnx-defs.h>
-#include <asm/octeon/cvmx-usbcx-defs.h>
-#include <asm/octeon/cvmx-usb.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-board.h>
-#include <asm/octeon/cvmx-swap.h>
+#include "cvmx.h"
+#include "cvmx-clock.h"
+#include "cvmx-sysinfo.h"
+#include "cvmx-usbnx-defs.h"
+#include "cvmx-usbcx-defs.h"
+#include "cvmx-usb.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-board.h"
+#include "cvmx-swap.h"
 #if 0
    /* Do not use cvmx-error.h for now. When the cvmx-error.h is properly
     * ported, remove the above #if 0, and all #ifdef __CVMX_ERROR_H__ within
     * this file */
-#include <asm/octeon/cvmx-error.h>
+#include "cvmx-error.h"
 #endif
 #else
 #include "cvmx.h"

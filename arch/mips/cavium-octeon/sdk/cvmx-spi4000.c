@@ -46,10 +46,10 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-spi.h>
-#include <asm/octeon/cvmx-twsi.h>
-#include <asm/octeon/cvmx-gmxx-defs.h>
+#include "octeon.h"
+#include "cvmx-spi.h"
+#include "cvmx-twsi.h"
+#include "cvmx-gmxx-defs.h"
 #else
 #include "cvmx.h"
 #include "cvmx-spi.h"

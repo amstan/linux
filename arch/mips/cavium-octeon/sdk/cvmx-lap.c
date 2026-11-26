@@ -49,11 +49,11 @@
 #include <linux/types.h>
 #include <linux/string.h>
 #include <linux/irqflags.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-pko3.h>
-#include <asm/octeon/cvmx-lapx-defs.h>
-#include <asm/octeon/cvmx-osm-defs.h>
-#include <asm/octeon/cvmx-lap.h>
+#include "cvmx.h"
+#include "cvmx-pko3.h"
+#include "cvmx-lapx-defs.h"
+#include "cvmx-osm-defs.h"
+#include "cvmx-lap.h"
 #else
 #include <stdio.h>
 #include <string.h>

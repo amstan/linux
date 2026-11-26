@@ -39,14 +39,14 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-bootmem.h>
-#include <asm/octeon/cvmx-fpa.h>
-#include <asm/octeon/cvmx-ipd.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-app-config.h>
+#include "cvmx.h"
+#include "cvmx-bootmem.h"
+#include "cvmx-fpa.h"
+#include "cvmx-ipd.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-app-config.h"
 #else
 #include "cvmx.h"
 #include "cvmx-bootmem.h"

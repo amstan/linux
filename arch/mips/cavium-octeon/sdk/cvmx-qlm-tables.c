@@ -44,8 +44,8 @@
  */
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-qlm.h>
+#include "cvmx.h"
+#include "cvmx-qlm.h"
 #else
 #include <cvmx.h>
 #include <cvmx-qlm.h>

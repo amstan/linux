@@ -46,16 +46,16 @@
  * <hr>$Revision: 41586 $<hr>
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-srio.h>
-#include <asm/octeon/cvmx-pip-defs.h>
-#include <asm/octeon/cvmx-sriox-defs.h>
-#include <asm/octeon/cvmx-sriomaintx-defs.h>
-#include <asm/octeon/cvmx-dpi-defs.h>
-#include <asm/octeon/cvmx-pki.h>
+#include "cvmx.h"
+#include "cvmx-clock.h"
+#include "cvmx-helper.h"
+#include "cvmx-qlm.h"
+#include "cvmx-srio.h"
+#include "cvmx-pip-defs.h"
+#include "cvmx-sriox-defs.h"
+#include "cvmx-sriomaintx-defs.h"
+#include "cvmx-dpi-defs.h"
+#include "cvmx-pki.h"
 #else
 
 #include "cvmx.h"

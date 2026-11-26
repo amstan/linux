@@ -49,10 +49,10 @@
 #define __CVMX_IPD_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-fpa.h>
-#include <asm/octeon/cvmx-ipd-defs.h>
-#include <asm/octeon/cvmx-pki.h>
+#include "cvmx.h"
+#include "cvmx-fpa.h"
+#include "cvmx-ipd-defs.h"
+#include "cvmx-pki.h"
 #else
 #include "cvmx-pki.h"
 #endif

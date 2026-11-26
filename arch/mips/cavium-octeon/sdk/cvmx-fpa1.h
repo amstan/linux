@@ -49,8 +49,8 @@
 
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-scratch.h>
-#include <asm/octeon/cvmx-fpa-defs.h>
+#include "cvmx-scratch.h"
+#include "cvmx-fpa-defs.h"
 #else
 #include "cvmx-scratch.h"
 #include "cvmx-fpa-defs.h"

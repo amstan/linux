@@ -46,11 +46,11 @@
  */
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-hwpko.h>
-#include <asm/octeon/cvmx-fpa1.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
+#include "octeon.h"
+#include "cvmx-hwpko.h"
+#include "cvmx-fpa1.h"
+#include "cvmx-clock.h"
+#include "cvmx-helper-cfg.h"
 #else
 #include "cvmx.h"
 #include "cvmx-bootmem.h"

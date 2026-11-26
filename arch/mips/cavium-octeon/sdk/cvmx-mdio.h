@@ -50,7 +50,7 @@
 #define __CVMX_MIO_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-clock.h>
+#include "cvmx-clock.h"
 #else
 #include "cvmx-clock.h"
 #endif

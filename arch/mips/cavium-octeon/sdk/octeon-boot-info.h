@@ -50,7 +50,7 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/types.h>
-#include <asm/octeon/cvmx-asm.h>
+#include "cvmx-asm.h"
 #elif defined(__U_BOOT__)
 # include <asm/arch/cvmx-asm.h>
 #else

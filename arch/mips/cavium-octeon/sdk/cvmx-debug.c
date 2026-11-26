@@ -50,12 +50,12 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-debug.h>
-#include <asm/octeon/cvmx-core.h>
-#include <asm/octeon/cvmx-bootmem.h>
-#include <asm/octeon/octeon-boot-info.h>
+#include "octeon.h"
+#include "cvmx.h"
+#include "cvmx-debug.h"
+#include "cvmx-core.h"
+#include "cvmx-bootmem.h"
+#include "octeon-boot-info.h"
 #else
 #include <stdint.h>
 #include "cvmx.h"

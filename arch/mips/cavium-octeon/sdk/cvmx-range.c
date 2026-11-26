@@ -38,7 +38,7 @@
  ***********************license end**************************************/
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-range.h>
+#include "cvmx-range.h"
 #else
 #include "cvmx-range.h"
 #endif

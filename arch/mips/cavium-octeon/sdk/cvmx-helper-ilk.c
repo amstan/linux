@@ -50,15 +50,15 @@
 #include <linux/module.h>
 #include <linux/slab.h>
 
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-ilk.h>
-#include <asm/octeon/cvmx-bootmem.h>
-#include <asm/octeon/cvmx-hwpko.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-ilk-defs.h>
-#include <asm/octeon/cvmx-pki.h>
+#include "cvmx.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-ilk.h"
+#include "cvmx-bootmem.h"
+#include "cvmx-hwpko.h"
+#include "cvmx-qlm.h"
+#include "cvmx-ilk-defs.h"
+#include "cvmx-pki.h"
 #else
 #include "cvmx.h"
 #include "cvmx-error.h"

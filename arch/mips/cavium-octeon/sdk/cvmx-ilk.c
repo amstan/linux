@@ -46,16 +46,16 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-sysinfo.h>
-#include <asm/octeon/cvmx-hwpko.h>
-#include <asm/octeon/cvmx-ilk.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-ilk-defs.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-helper-ilk.h>
-#include <asm/octeon/cvmx-gserx-defs.h>
-#include <asm/octeon/cvmx-pip-defs.h>
+#include "cvmx.h"
+#include "cvmx-sysinfo.h"
+#include "cvmx-hwpko.h"
+#include "cvmx-ilk.h"
+#include "cvmx-qlm.h"
+#include "cvmx-ilk-defs.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-helper-ilk.h"
+#include "cvmx-gserx-defs.h"
+#include "cvmx-pip-defs.h"
 #else
 #include "cvmx.h"
 #include "cvmx-sysinfo.h"

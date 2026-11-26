@@ -46,11 +46,11 @@
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/types.h>
 #include <linux/export.h>
-#include "asm/octeon/cvmx-global-resources.h"
-#include "asm/octeon/cvmx-bootmem.h"
-#include "asm/octeon/cvmx.h"
-#include "asm/octeon/cvmx-helper-cfg.h"
-#include "asm/octeon/cvmx-range.h"
+#include "cvmx-global-resources.h"
+#include "cvmx-bootmem.h"
+#include "cvmx.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-range.h"
 #else
 #include "cvmx.h"
 #include "cvmx-platform.h"

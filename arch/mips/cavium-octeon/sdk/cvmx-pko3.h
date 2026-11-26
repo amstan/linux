@@ -53,14 +53,14 @@ extern "C" {
 #endif
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-pko-defs.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-pko3-queue.h>
-#include <asm/octeon/cvmx-ilk.h>
-#include <asm/octeon/cvmx-scratch.h>
-#include <asm/octeon/cvmx-atomic.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-pow.h>
+#include "cvmx-pko-defs.h"
+#include "cvmx-helper.h"
+#include "cvmx-pko3-queue.h"
+#include "cvmx-ilk.h"
+#include "cvmx-scratch.h"
+#include "cvmx-atomic.h"
+#include "cvmx-clock.h"
+#include "cvmx-pow.h"
 #else
 #include "cvmx-pko-defs.h"
 #include "cvmx-pko3-queue.h"

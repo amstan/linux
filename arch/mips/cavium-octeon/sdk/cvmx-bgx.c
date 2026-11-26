@@ -45,10 +45,10 @@
  * <hr>$Revision$<hr>
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-qlm.h>
-#include <asm/octeon/cvmx-bgxx-defs.h>
+#include "cvmx.h"
+#include "cvmx-helper.h"
+#include "cvmx-qlm.h"
+#include "cvmx-bgxx-defs.h"
 #else
 #include "cvmx.h"
 #include "cvmx-helper.h"

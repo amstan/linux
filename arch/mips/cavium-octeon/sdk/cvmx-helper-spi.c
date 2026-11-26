@@ -48,11 +48,11 @@
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
 
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-spi.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-pko-defs.h>
-#include <asm/octeon/cvmx-pip-defs.h>
+#include "octeon.h"
+#include "cvmx-spi.h"
+#include "cvmx-helper.h"
+#include "cvmx-pko-defs.h"
+#include "cvmx-pip-defs.h"
 #else
 
 #include "cvmx.h"

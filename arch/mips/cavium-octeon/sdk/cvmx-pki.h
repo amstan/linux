@@ -47,11 +47,11 @@
 #define __CVMX_PKI_H__
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-pki-defs.h>
-#include <asm/octeon/cvmx-fpa3.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
+#include "cvmx.h"
+#include "cvmx-pki-defs.h"
+#include "cvmx-fpa3.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-helper-cfg.h"
 #else
 #include "cvmx-fpa3.h"
 #include "cvmx-helper-util.h"

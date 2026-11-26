@@ -67,8 +67,8 @@
 #include "cvmx-wqe.h"
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx-sso-defs.h>
-#include <asm/octeon/cvmx-address.h>
+#include "cvmx-sso-defs.h"
+#include "cvmx-address.h"
 #else
 #include "cvmx-warn.h"
 #include "cvmx-address.h"

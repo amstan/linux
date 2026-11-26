@@ -50,8 +50,8 @@
 #include <linux/export.h>
 #include <linux/i2c.h>
 
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx-twsi.h>
+#include "octeon.h"
+#include "cvmx-twsi.h"
 
 #else /* #ifdef CVMX_BUILD_FOR_LINUX_KERNEL */
 

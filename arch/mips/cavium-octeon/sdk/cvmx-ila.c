@@ -47,12 +47,12 @@
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/slab.h>
 #include <linux/export.h>
-#include <asm/octeon/octeon.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-ila.h>
-#include <asm/octeon/cvmx-ila-defs.h>
-#include <asm/octeon/cvmx-qlm.h>
+#include "octeon.h"
+#include "cvmx.h"
+#include "cvmx-helper.h"
+#include "cvmx-ila.h"
+#include "cvmx-ila-defs.h"
+#include "cvmx-qlm.h"
 #else
 #include "cvmx.h"
 #include "cvmx-error.h"

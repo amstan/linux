@@ -45,15 +45,15 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-hwpko.h>
-#include <asm/octeon/cvmx-pko3.h>
-#include <asm/octeon/cvmx-pko3-queue.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-fpa1.h>
-#include <asm/octeon/cvmx-clock.h>
+#include "cvmx.h"
+#include "cvmx-hwpko.h"
+#include "cvmx-pko3.h"
+#include "cvmx-pko3-queue.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-fpa1.h"
+#include "cvmx-clock.h"
 #else
 #include "cvmx.h"
 #include "cvmx-sysinfo.h"

@@ -45,18 +45,18 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/module.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-bootmem.h>
-#include <asm/octeon/cvmx-pip-defs.h>
-#include <asm/octeon/cvmx-dbg-defs.h>
-#include <asm/octeon/cvmx-sso-defs.h>
-#include <asm/octeon/cvmx-fpa1.h>
-#include <asm/octeon/cvmx-wqe.h>
-#include <asm/octeon/cvmx-ipd.h>
-#include <asm/octeon/cvmx-clock.h>
-#include <asm/octeon/cvmx-helper-errata.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-helper-pki.h>
+#include "cvmx.h"
+#include "cvmx-bootmem.h"
+#include "cvmx-pip-defs.h"
+#include "cvmx-dbg-defs.h"
+#include "cvmx-sso-defs.h"
+#include "cvmx-fpa1.h"
+#include "cvmx-wqe.h"
+#include "cvmx-ipd.h"
+#include "cvmx-clock.h"
+#include "cvmx-helper-errata.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-helper-pki.h"
 #else
 #include "cvmx.h"
 #include "cvmx-sysinfo.h"

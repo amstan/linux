@@ -47,18 +47,18 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-fpa.h>
-#include <asm/octeon/octeon-model.h>
-#include <asm/octeon/cvmx-cmd-queue.h>
-#include <asm/octeon/cvmx-dma-engine.h>
-#include <asm/octeon/octeon-feature.h>
-#include <asm/octeon/cvmx-npi-defs.h>
-#include <asm/octeon/cvmx-npei-defs.h>
-#include <asm/octeon/cvmx-dpi-defs.h>
-#include <asm/octeon/cvmx-pexp-defs.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-helper-fpa.h>
+#include "cvmx.h"
+#include "cvmx-fpa.h"
+#include "octeon-model.h"
+#include "cvmx-cmd-queue.h"
+#include "cvmx-dma-engine.h"
+#include "octeon-feature.h"
+#include "cvmx-npi-defs.h"
+#include "cvmx-npei-defs.h"
+#include "cvmx-dpi-defs.h"
+#include "cvmx-pexp-defs.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-helper-fpa.h"
 #else
 #include "cvmx.h"
 #include "cvmx-bootmem.h"

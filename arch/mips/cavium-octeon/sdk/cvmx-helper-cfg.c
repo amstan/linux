@@ -46,17 +46,17 @@
  */
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-helper.h>
-#include <asm/octeon/cvmx-helper-board.h>
-#include <asm/octeon/cvmx-helper-util.h>
-#include <asm/octeon/cvmx-helper-cfg.h>
-#include <asm/octeon/cvmx-helper-ilk.h>
-#include <asm/octeon/cvmx-helper-bgx.h>
-#include <asm/octeon/cvmx-ilk.h>
-#include <asm/octeon/cvmx-range.h>
-#include <asm/octeon/cvmx-global-resources.h>
-#include <asm/octeon/cvmx-pko-internal-ports-range.h>
+#include "cvmx.h"
+#include "cvmx-helper.h"
+#include "cvmx-helper-board.h"
+#include "cvmx-helper-util.h"
+#include "cvmx-helper-cfg.h"
+#include "cvmx-helper-ilk.h"
+#include "cvmx-helper-bgx.h"
+#include "cvmx-ilk.h"
+#include "cvmx-range.h"
+#include "cvmx-global-resources.h"
+#include "cvmx-pko-internal-ports-range.h"
 #else
 #include "cvmx.h"
 #include "cvmx-bootmem.h"

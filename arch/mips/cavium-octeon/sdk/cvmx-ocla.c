@@ -45,11 +45,11 @@
  */
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-ocla.h>
-#include <asm/octeon/cvmx-dtx-defs.h>
-#include <asm/octeon/cvmx-l2c-defs.h>
-#include <asm/octeon/cvmx-oclax-defs.h>
+#include "cvmx.h"
+#include "cvmx-ocla.h"
+#include "cvmx-dtx-defs.h"
+#include "cvmx-l2c-defs.h"
+#include "cvmx-oclax-defs.h"
 #else
 #include "cvmx.h"
 #include "cvmx-ocla.h"

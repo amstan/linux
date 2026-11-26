@@ -49,8 +49,8 @@
 
 #ifdef CVMX_BUILD_FOR_LINUX_KERNEL
 #include <linux/export.h>
-#include <asm/octeon/cvmx.h>
-#include <asm/octeon/cvmx-bootmem.h>
+#include "cvmx.h"
+#include "cvmx-bootmem.h"
 #else
 
 #if (defined _ABIN32 && _MIPS_SIM == _ABIN32 && defined(__linux__) && !defined(__U_BOOT__))
