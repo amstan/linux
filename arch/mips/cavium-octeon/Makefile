@@ -20,3 +20,6 @@ obj-$(CONFIG_SMP)		      += smp.o
 obj-$(CONFIG_OCTEON_ILM)	      += oct_ilm.o
 
 obj-$(CONFIG_OCTEON_BOARD_UBNT)	      += board-ubnt.o
+
+# Vendor SDK-3.1.2 executive (see sdk/Makefile)
+obj-y				      += sdk/
