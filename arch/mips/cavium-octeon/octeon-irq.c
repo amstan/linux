@@ -3001,3 +3001,24 @@ struct irq_domain *octeon_irq_get_block_domain(int node, uint8_t block)
 	return ciu3_info->domain[block];
 }
 EXPORT_SYMBOL(octeon_irq_get_block_domain);
+
+/*
+ * CIU3 errbits interrupt disable for the OCTEON III vswitch driver.
+ * The vendor kernel services errbits with its own irqchip; mainline
+ * carries none, so only the disable half exists here, writing the
+ * ISC W1C register directly.
+ */
+int octeon_ciu3_errbits_disable_intsn(int node, int intsn)
+{
+	u64 ciu3_addr = octeon_ciu3_info_per_node[node]->ciu3_addr;
+	u64 isc_w1c_addr;
+	union cvmx_ciu3_iscx_w1c isc_w1c;
+
+	isc_w1c_addr = ciu3_addr + CIU3_ISC_W1C(intsn);
+	isc_w1c.u64 = 0;
+	isc_w1c.s.en = 1;
+	cvmx_write_csr(isc_w1c_addr, isc_w1c.u64);
+	cvmx_read_csr(isc_w1c_addr);
+	return 0;
+}
+EXPORT_SYMBOL_GPL(octeon_ciu3_errbits_disable_intsn);
