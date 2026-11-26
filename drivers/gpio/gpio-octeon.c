@@ -11,6 +11,7 @@
 #include <linux/module.h>
 #include <linux/gpio/driver.h>
 #include <linux/io.h>
+#include <linux/of.h>
 
 #include <asm/octeon/octeon.h>
 #include <asm/octeon/cvmx-gpio-defs.h>
@@ -22,7 +23,7 @@
  * The address offset of the GPIO configuration register for a given
  * line.
  */
-static unsigned int bit_cfg_reg(unsigned int offset)
+static unsigned int bit_cfg_reg38(unsigned int offset)
 {
 	/*
 	 * The register stride is 8, with a discontinuity after the
@@ -37,13 +38,14 @@ static unsigned int bit_cfg_reg(unsigned int offset)
 struct octeon_gpio {
 	struct gpio_chip chip;
 	u64 register_base;
+	unsigned int (*bit_cfg)(unsigned int offset);
 };
 
 static int octeon_gpio_dir_in(struct gpio_chip *chip, unsigned offset)
 {
 	struct octeon_gpio *gpio = gpiochip_get_data(chip);
 
-	cvmx_write_csr(gpio->register_base + bit_cfg_reg(offset), 0);
+	cvmx_write_csr(gpio->register_base + gpio->bit_cfg(offset), 0);
 	return 0;
 }
 
@@ -69,7 +71,7 @@ static int octeon_gpio_dir_out(struct gpio_chip *chip, unsigned offset,
 	cfgx.u64 = 0;
 	cfgx.s.tx_oe = 1;
 
-	cvmx_write_csr(gpio->register_base + bit_cfg_reg(offset), cfgx.u64);
+	cvmx_write_csr(gpio->register_base + gpio->bit_cfg(offset), cfgx.u64);
 	return 0;
 }
 
@@ -92,6 +94,10 @@ static int octeon_gpio_probe(struct platform_device *pdev)
 	if (!gpio)
 		return -ENOMEM;
 	chip = &gpio->chip;
+
+	gpio->bit_cfg = (unsigned int (*)(unsigned int))of_device_get_match_data(&pdev->dev);
+	if (!gpio->bit_cfg)
+		return -EINVAL;
 
 	reg_base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(reg_base))
@@ -120,6 +126,7 @@ static int octeon_gpio_probe(struct platform_device *pdev)
 static const struct of_device_id octeon_gpio_match[] = {
 	{
 		.compatible = "cavium,octeon-3860-gpio",
+		.data = (const void *)bit_cfg_reg38,
 	},
 	{},
 };
