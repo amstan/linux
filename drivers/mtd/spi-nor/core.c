@@ -3713,6 +3713,12 @@ static const struct of_device_id spi_nor_of_table[] = {
 	 * JEDEC READ ID opcode (0x9F). Use this, if possible.
 	 */
 	{ .compatible = "jedec,spi-nor" },
+	/*
+	 * The device tree u-boot passes the kernel names the board's NOR
+	 * "spi-flash", the binding that predates the JEDEC ID match.  The
+	 * part (micron,mt25ql01g) still auto-detects over JEDEC READ ID.
+	 */
+	{ .compatible = "spi-flash" },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, spi_nor_of_table);
