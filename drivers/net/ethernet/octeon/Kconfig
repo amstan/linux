@@ -1,0 +1,28 @@
+#
+# Cavium network device configuration.
+#
+# The FP (switch) application is the datapath: the shipped cvmcs-nic-vsw
+# app owns PKI/PKO/SSO/BGX and the host handshake, exactly as on the
+# stock vsw image (which carries no kernel ethernet driver either).
+# Kernel-side network code is limited to the handshake glue below; do
+# not re-import vendor or cleanroom datapath drivers here.
+
+# The vendored sdk provides the thin FPA3 pool/aura helpers
+# (arch/mips/cavium-octeon/sdk/octeon-fpa3.c, built unconditionally);
+# the guard in sdk/octeon.h keys on this symbol, and the glue consumes
+# them for its WQE/buffer pools.
+config OCTEON_FPA3
+	bool
+	default y if CAVIUM_OCTEON_SOC
+
+config OCTEON3_OVS_ETHERNET
+	tristate "Cavium Inc. OCTEON III vswitch host interface driver"
+	depends on CAVIUM_OCTEON_SOC
+	select OCTEON_FPA3
+	help
+	  Host-facing side of the OCTEON III vswitch application: creates
+	  the card-side eth0/eth1/mgmt0 interfaces, performs the IF_CFG
+	  and carrier handshake with the FP app, runs the POW receive
+	  workers, and carries the management plane over PCIe.  It
+	  reproduces the behavior of the vendor ovs-octeon3-ethernet
+	  driver on a mainline kernel.
