@@ -181,6 +181,12 @@ err_release_region:
  * and lio_process_ordered_list()/callback function to free a
  * sc strucutre.
  */
+/* Bound for a single soft-command wait once the PF is being
+ * removed.  One such wait may fail per PF on a dead card;
+ * everything after it is short-circuited by oct_dev->sc_dead.
+ */
+#define LIO_REMOVE_SC_TMO_MS	10000
+
 static inline int
 wait_for_sc_completion_timeout(struct octeon_device *oct_dev,
 			       struct octeon_soft_command *sc,
@@ -189,8 +195,30 @@ wait_for_sc_completion_timeout(struct octeon_device *oct_dev,
 	int errno = 0;
 	long timeout_jiff;
 
+	/* Once a soft command has timed out while this PF is being
+	 * removed, the card is not answering anything any more (card
+	 * rebooted under a bound driver, or dead FastPath app).
+	 * Waiting again repeats the same burn - 2*LIO_SC_MAX_TMO_MS for
+	 * stats-class callers, and forever for the timeout==0 callers -
+	 * which made unbind of a rebooted card look like a host bug.
+	 * After the first timeout during remove, later waits return
+	 * immediately; the sc is released through exactly the same
+	 * caller_is_done protocol as the normal timeout path, so a late
+	 * response callback behaves as it already must.  Teardown of a
+	 * live card never sees a timeout, so this never engages there.
+	 */
+	if (oct_dev->sc_dead) {
+		WRITE_ONCE(sc->caller_is_done, true);
+		return -ETIMEDOUT;
+	}
+
 	if (timeout)
 		timeout_jiff = msecs_to_jiffies(timeout);
+	else if (oct_dev->in_remove)
+		/* bounded: a remove-path wait must never be
+		 * MAX_SCHEDULE_TIMEOUT
+		 */
+		timeout_jiff = msecs_to_jiffies(LIO_REMOVE_SC_TMO_MS);
 	else
 		timeout_jiff = MAX_SCHEDULE_TIMEOUT;
 
@@ -201,6 +229,8 @@ wait_for_sc_completion_timeout(struct octeon_device *oct_dev,
 		dev_err(&oct_dev->pci_dev->dev, "%s: sc is timeout\n",
 			__func__);
 		WRITE_ONCE(sc->caller_is_done, true);
+		if (oct_dev->in_remove)
+			oct_dev->sc_dead = 1;
 		errno = -ETIME;
 	} else if (timeout_jiff == -ERESTARTSYS) {
 		dev_err(&oct_dev->pci_dev->dev, "%s: sc is interrupted\n",
@@ -211,6 +241,8 @@ wait_for_sc_completion_timeout(struct octeon_device *oct_dev,
 		dev_err(&oct_dev->pci_dev->dev, "%s: sc has fatal timeout\n",
 			__func__);
 		WRITE_ONCE(sc->caller_is_done, true);
+		if (oct_dev->in_remove)
+			oct_dev->sc_dead = 1;
 		errno = -EBUSY;
 	}
 

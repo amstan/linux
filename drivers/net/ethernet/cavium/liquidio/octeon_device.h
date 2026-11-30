@@ -609,6 +609,13 @@ struct octeon_device {
 	u8  speed_setting;
 	u8  no_speed_setting;
 
+	/* in_remove is set at the PCI remove entry; sc_dead latches
+	 * after the first soft-command timeout during removal.  See
+	 * wait_for_sc_completion_timeout() in octeon_main.h.
+	 */
+	u8  in_remove;
+	u8  sc_dead;
+
 	u32    vfstats_poll;
 #define LIO_VFSTATS_POLL 10
 };

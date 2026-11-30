@@ -1310,6 +1310,11 @@ static void liquidio_remove(struct pci_dev *pdev)
 
 	dev_dbg(&oct_dev->pci_dev->dev, "Stopping device\n");
 
+	/* The card can go away under us mid-teardown: from here on,
+	 * an unanswered soft command must bound its wait.
+	 */
+	oct_dev->in_remove = 1;
+
 	if (oct_dev->watchdog_task)
 		kthread_stop(oct_dev->watchdog_task);
 
